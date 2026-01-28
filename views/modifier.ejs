@@ -1,0 +1,30 @@
+<style>
+body { font-family: Arial; padding: 20px; }
+nav a { margin-right: 15px; text-decoration:none; font-weight:bold; }
+table { border-collapse: collapse; width: 100%; margin-top:10px;}
+th, td { border:1px solid #ccc; padding:8px; text-align:center;}
+.btn { padding:6px 10px; border:none; border-radius:4px; cursor:pointer;}
+.add { background:#2ecc71; color:white;}
+.edit { background:#f39c12; color:white;}
+.delete { background:#e74c3c; color:white;}
+.disabled { background:#ccc; cursor:not-allowed;}
+.error { color:red;}
+.success { color:green;}
+.card { display:inline-block; padding:15px; margin:10px; background:#f2f2f2; border-radius:10px;}
+</style>
+<nav>
+  <a href="/">Accueil</a>
+  <a href="/ajouter">Ajouter</a>
+  <a href="/recherche">Recherche</a>
+  <a href="/stats">Statistiques</a>
+</nav>
+<hr/>
+
+<h2>Modifier produit ID <%= produit.id %></h2>
+<form method="post" action="/produits/<%= produit.id %>/modifier">
+<input name="nom" value="<%= produit.nom %>"/><br/><br/>
+<input name="prix" value="<%= produit.prix %>"/><br/><br/>
+<input name="quantite" value="<%= produit.quantite %>"/><br/><br/>
+<input name="categorie" value="<%= produit.categorie %>"/><br/><br/>
+<button class="btn edit">Modifier</button>
+</form>
